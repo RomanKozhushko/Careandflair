@@ -5,6 +5,7 @@ export type AdminResourceKey =
   | "audience-modes"
   | "readiness-scores"
   | "packages"
+  | "service-groups"
   | "solutions"
   | "before-after"
   | "before-after-matches"
@@ -46,6 +47,7 @@ export const adminResources: AdminResource[] = [
   { key: "pricing-matrix", label: "Pricing Matrix", fileName: "pricing-matrix.json", group: "Quote", description: "From-prices by package, category and property type.", publicPath: "/quote" },
   { key: "optional-upgrades", label: "Optional Upgrades", fileName: "optional-upgrades.json", group: "Quote", description: "Add-on services and base prices.", publicPath: "/quote" },
   { key: "packages", label: "Packages", fileName: "packages.json", group: "Services", description: "24h, 48h and 72h reset package cards.", publicPath: "/reset-packages" },
+  { key: "service-groups", label: "Service groups", fileName: "service-groups.json", group: "Services", description: "Service sections and cards", publicPath: "/services" },
   { key: "solutions", label: "Solutions", fileName: "solutions.json", group: "Services", description: "Service cards for the visible problems Care & Flair fixes.", publicPath: "/services" },
   { key: "guardian-plans", label: "Guardian Plans", fileName: "guardian-plans.json", group: "Services", description: "Ongoing care plan copy and included checks.", publicPath: "/guardian-plans" },
   { key: "before-after", label: "Before/After", fileName: "before-after.json", group: "Proof", description: "Transformation cases, images and gallery text.", publicPath: "/before-after" },

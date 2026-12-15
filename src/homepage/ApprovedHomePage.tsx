@@ -1,10 +1,10 @@
+import { ServiceCatalogue } from "@/homepage/ServiceCatalogue";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import type { BeforeAfterItem, CtaMapping } from "@/lib/types";
 import { createContentHelpers, type ContentBundle } from "@/lib/content";
 import { FAQSection } from "@/homepage/FAQSection";
-import { GuardianPlansSection } from "@/homepage/GuardianPlansSection";
 import { HeroBeforeAfterSlider } from "@/homepage/HeroBeforeAfterSlider";
 import { HomepageTransformationCarousel } from "@/homepage/HomepageTransformationCarousel";
 import type { VisualEditorAdapter } from "@/lib/visualEditor";
@@ -191,57 +191,11 @@ function HeroApproved({ content, editor, strongestItem, strongestItemIndex }: { 
   );
 }
 
-function WhatWeReset({ content, editor }: { content: ContentBundle; editor?: VisualEditorAdapter }) {
-  const { findSection, visibleSorted } = createContentHelpers(content);
-  const section = findSection("flair-solutions");
-  const sectionIndex = findSectionIndex(content, "flair-solutions");
-  const items = visibleSorted(content.solutions).slice(0, 6);
-
-  return (
-    <section id="solutions" className="mx-auto grid max-w-[1280px] gap-7 px-4 py-8 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-      <div>
-        <SectionLabel>{editor ? editor.text("homepage-sections", [sectionIndex, "eyebrow"], section.eyebrow ?? "What we reset") : "What we reset"}</SectionLabel>
-        <h2 className="mt-4 max-w-[520px] font-serif text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--cf-navy)] lg:text-[44px]">
-          {editor ? editor.text("homepage-sections", [sectionIndex, "title"], section.title ?? "The visible details that make the biggest difference.") : "The visible details that make the biggest difference."}
-        </h2>
-      </div>
-      <div className="grid rounded-[24px] border border-[var(--cf-border)] bg-[var(--cf-cream-card)] shadow-[var(--cf-shadow-soft)] sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => {
-          const sourceIndex = content.solutions.findIndex((solution) => solution.id === item.id);
-          const article = (
-          <article className={`p-5 ${index > 0 ? "border-t border-[var(--cf-border)] sm:border-l sm:border-t-0" : ""} ${index === 2 || index === 4 ? "sm:border-l-0 lg:border-l" : ""} ${index > 2 ? "lg:border-t" : ""}`}>
-            <span className="mb-4 grid h-11 w-11 place-items-center rounded-2xl border border-[var(--cf-gold-soft)] bg-[var(--cf-ivory)] text-[var(--cf-gold)]">+</span>
-            <h3 className="text-[18px] font-extrabold text-[var(--cf-navy)]">{editor ? editor.text("solutions", [sourceIndex, "title"], item.title) : item.title}</h3>
-            <p className="mt-2 text-[15px] leading-6 text-[var(--cf-text-soft)]">{editor ? editor.text("solutions", [sourceIndex, "problem"], item.problem) : item.problem}</p>
-          </article>
-          );
-          return editor ? <div key={item.id}>{editor.block("Service", article, { resource: "solutions", arrayPath: [], index: sourceIndex })}</div> : <Fragment key={item.id}>{article}</Fragment>;
-        })}
-      </div>
-    </section>
-  );
-}
-
-
 function ResetPackagesSection({ content, editor }: { content: ContentBundle; editor?: VisualEditorAdapter }) {
   const { findCta, findSection, visibleSorted } = createContentHelpers(content);
   const section = findSection("reset-packages");
   const sectionIndex = content.homepageSections.findIndex((item) => item.id === "reset-packages");
   const packages = visibleSorted(content.servicePackages);
-  const upgrades = [
-    "Deep Carpet Extraction",
-    "Bathroom Face-Lift",
-    "Kitchen Deep Reset",
-    "Anti-Mould Shield",
-    "Window & Frame Detail",
-    "Driveway & Patio Revival",
-    "Odour Elimination",
-    "Professional Photography",
-    "Fittings & Small Repairs",
-    "Flat-Pack Assembly",
-    "TV Wall Mounting",
-  ];
-
   return (
     <section id="packages" className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
@@ -306,23 +260,6 @@ function ResetPackagesSection({ content, editor }: { content: ContentBundle; edi
         <p><span className="font-extrabold text-[var(--cf-navy)]">Bigger jobs:</span> If the property is larger, heavily used or needs multiple rooms painted, we may recommend the 72h reset or a custom quote.</p>
       </div>
 
-      <div className="mt-5 rounded-[24px] border border-[var(--cf-border)] bg-[var(--cf-cream-card)] p-5 shadow-[var(--cf-shadow-soft)]">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h3 className="text-lg font-extrabold text-[var(--cf-navy)]">Add extra impact where needed</h3>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--cf-text-soft)]">
-              Choose only the target areas that add real value for the deadline. Some 72h selected scope can include patio / driveway wash or accessible exterior detail, but larger exterior cleaning, specialist odour work and professional photography are quoted separately.
-            </p>
-          </div>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {upgrades.map((upgrade) => (
-            <span key={upgrade} className="rounded-full border border-[var(--cf-border)] bg-white px-3 py-2 text-sm font-bold text-[var(--cf-navy)]">
-              {upgrade}
-            </span>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
@@ -511,9 +448,8 @@ export function ApprovedHomePage({ content, editor }: { content: ContentBundle; 
     { id: "trust", label: "Trust row", node: <TrustFeatureRow content={content} editor={editor} />, actions: editableSectionProps(content, "hero"), order: (findSection("hero").order ?? 1) + 0.1 },
     { id: "before-after", label: "Before & After", node: <HomepageTransformationCarousel content={homepageTransformations} editor={editor} />, actions: editableSectionProps(content, "before-after") },
     { id: "packages", label: "Packages", node: <ResetPackagesSection content={content} editor={editor} />, actions: editableSectionProps(content, "reset-packages") },
-    { id: "solutions", label: "Services", node: <WhatWeReset content={content} editor={editor} />, actions: editableSectionProps(content, "flair-solutions") },
+    { id: "solutions", label: "Services", node: <ServiceCatalogue groups={content.serviceGroups} editor={editor} />, actions: editableSectionProps(content, "flair-solutions") },
     { id: "how-it-works", label: "How it works", node: <HowItWorksApproved content={content} editor={editor} phone={siteSettings.phone} />, actions: editableSectionProps(content, "how-it-works") },
-    { id: "guardian", label: "Guardian plans", node: <GuardianPlansSection content={content} editor={editor} />, actions: editableSectionProps(content, "guardian-plans") },
     { id: "areas", label: "Areas", node: <TrustAreasRow content={content} editor={editor} />, actions: editableSectionProps(content, "areas-served") },
     { id: "faq", label: "FAQ", node: <FAQSection content={content} editor={editor} />, actions: editableSectionProps(content, "faq") },
     { id: "final-cta", label: "Final CTA", node: <FinalCta content={content} editor={editor} phone={siteSettings.phone} image={hero.heroImage} />, actions: editableSectionProps(content, "final-cta") },

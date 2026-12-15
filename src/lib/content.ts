@@ -17,6 +17,8 @@ import propertyTypesData from "@/data/property-types.json";
 import quoteBuilderData from "@/data/quote-builder.json";
 import readinessScoresData from "@/data/readiness-scores.json";
 import siteSettingsData from "@/data/site-settings.json";
+import serviceGroups from "@/data/service-groups.json";
+import type { ServiceGroup } from "@/lib/types";
 import solutionsData from "@/data/solutions.json";
 import testimonialsData from "@/data/testimonials.json";
 import type { Area, AudienceMode, BeforeAfterItem, BeforeAfterMatch, CtaMapping, FaqItem, GuardianPlan, HomepageSection, HomepageTransformationsContent, InteractiveToolsConfig, OptionalUpgrade, PricingMatrixRow, ProblemCategory, PropertyCategory, PropertyType, QuoteBuilderConfig, ReadinessScoresConfig, ServicePackage, SiteSettings, Solution, Visibility } from "@/lib/types";
@@ -58,6 +60,7 @@ export type ContentBundle = {
   optionalUpgrades: OptionalUpgrade[];
   pricingMatrix: PricingMatrixRow[];
   quoteBuilderConfig: QuoteBuilderConfig;
+  serviceGroups: ServiceGroup[];
   solutions: Solution[];
   guardianPlans: GuardianPlan[];
   beforeAfterItems: BeforeAfterItem[];
@@ -82,6 +85,7 @@ export const fallbackContent: ContentBundle = {
   optionalUpgrades,
   pricingMatrix,
   quoteBuilderConfig,
+  serviceGroups,
   solutions,
   guardianPlans,
   beforeAfterItems,
