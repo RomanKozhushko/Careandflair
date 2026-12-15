@@ -15,38 +15,6 @@ export type MarketingPageContent = {
 };
 
 export const marketingPages: Record<string, MarketingPageContent> = {
-  services: {
-    slug: "services",
-    title: "Property reset services for landlords, agents, homeowners and hosts",
-    description:
-      "Cleaning, small repairs, touch-ups, carpets, bathrooms, kitchens, anti-mould and presentation work across Bromley, South East London, Kent, Medway and Rochester.",
-    eyebrow: "Services",
-    intro:
-      "Care & Flair is built for properties that need to feel ready fast. We combine practical cleaning, minor maintenance and visible presentation fixes in one coordinated reset.",
-    primaryCta: "Build your quote",
-    secondaryCta: "View reset packages",
-    bullets: [
-      "End-of-tenancy recovery and rental resets",
-      "Move-in cleaning, touch-ups and small fixes",
-      "Sale-ready presentation before photos or viewings",
-      "Airbnb launch and recovery resets",
-      "Bathroom, kitchen, carpet, mould, window and exterior detail",
-    ],
-    sections: [
-      {
-        title: "Cleaning + small repairs in one visit",
-        text: "Most homes do not need a full refurbishment before people walk in. They need the visible issues handled: old silicone, limescale, wall marks, greasy kitchens, stained carpets, loose fittings and dull entrances.",
-      },
-      {
-        title: "Built around deadlines",
-        text: "Choose a 24h, 48h or 72h starting point, then send photos so we can confirm scope, access, materials and the realistic turnaround.",
-      },
-      {
-        title: "Proof after the work",
-        text: "Before/after photos and WhatsApp updates help landlords, agents and remote owners see exactly what has changed.",
-      },
-    ],
-  },
   "reset-packages": {
     slug: "reset-packages",
     title: "24h, 48h and 72h property reset packages",

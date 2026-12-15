@@ -1,0 +1,95 @@
+[
+  {
+    "id": "property-reset-turnover",
+    "title": "Property Reset & Turnover",
+    "description": "Complete property preparation for a new tenancy, a move or a sale.",
+    "visible": true,
+    "order": 1,
+    "services": [
+      {
+        "id": "end-of-tenancy-reset",
+        "title": "End-of-Tenancy Reset",
+        "description": "Prepare the property for handover after tenants move out.",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "move-in-reset",
+        "title": "Move-In Reset",
+        "description": "Get your new home clean and ready before you move in.",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "tenant-changeover",
+        "title": "Tenant Changeover",
+        "description": "Prepare the home between one tenancy and the next.",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "rent-ready-reset",
+        "title": "Rent-Ready Reset",
+        "description": "Get your property ready to let to new tenants.",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "sale-ready-reset",
+        "title": "Sale-Ready Reset",
+        "description": "Prepare your home to go on the market.",
+        "visible": true,
+        "order": 5
+      },
+      {
+        "id": "viewing-ready-reset",
+        "title": "Viewing-Ready Reset",
+        "description": "Tidy up the details buyers and tenants notice during viewings.",
+        "visible": true,
+        "order": 6
+      },
+      {
+        "id": "pre-sale-photo-refresh",
+        "title": "Pre-Sale Photo Refresh",
+        "description": "Refresh the rooms before your listing photos are taken.",
+        "visible": true,
+        "order": 7
+      },
+      {
+        "id": "bad-tenant-recovery",
+        "title": "Bad Tenant Recovery",
+        "description": "Restore the property after a tenancy that left it in poor condition.",
+        "visible": true,
+        "order": 8
+      },
+      {
+        "id": "void-property-reset",
+        "title": "Void Property Reset",
+        "description": "Bring a vacant property back into use after a period of neglect.",
+        "visible": true,
+        "order": 9
+      },
+      {
+        "id": "inherited-property-refurbishment",
+        "title": "Inherited Property Refurbishment",
+        "description": "Prepare an inherited home for sale, letting or family use.",
+        "visible": true,
+        "order": 10
+      },
+      {
+        "id": "mid-tenancy-refresh",
+        "title": "Mid-Tenancy Refresh",
+        "description": "Freshen up worn finishes while tenants are still in residence.",
+        "visible": true,
+        "order": 11
+      },
+      {
+        "id": "deposit-saver-touch-ups",
+        "title": "Deposit Saver Touch-Ups",
+        "description": "Fix small marks and defects before the end-of-tenancy deposit inspection.",
+        "visible": true,
+        "order": 12
+      }
+    ]
+  }
+]

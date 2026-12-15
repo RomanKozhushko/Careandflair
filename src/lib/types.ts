@@ -125,6 +125,14 @@ export type ServicePackage = Visibility & {
   ctaMappingId: string;
 };
 
+export type ServiceEntry = Visibility & {
+  id: string;
+  title: string;
+  description: string;
+};
+
+export type ServiceGroup = ServiceEntry & { services: ServiceEntry[] };
+
 export type Solution = Visibility & {
   id: string;
   slug: string;

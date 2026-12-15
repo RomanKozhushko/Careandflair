@@ -61,7 +61,7 @@ const homepageResources: EditableResourceKey[] = [
   "homepage-transformations",
   "cta-mappings",
   "packages",
-  "solutions",
+  "service-groups",
   "guardian-plans",
   "faqs",
   "areas",
@@ -145,6 +145,7 @@ function resourceItemsToContent(data: ResourceData): ContentBundle {
     optionalUpgrades: data["optional-upgrades"] as OptionalUpgrade[],
     pricingMatrix: data["pricing-matrix"] as PricingMatrixRow[],
     quoteBuilderConfig: (data["quote-builder"][0] ?? {}) as QuoteBuilderConfig,
+    serviceGroups: data["service-groups"] as ContentBundle["serviceGroups"],
     solutions: data.solutions as Solution[],
     guardianPlans: data["guardian-plans"] as GuardianPlan[],
     beforeAfterItems: data["before-after"] as BeforeAfterItem[],
@@ -732,6 +733,11 @@ export default function AdminClient({
     const current = sourceArray[actions.index];
     if (!current || !isPlainRecord(current)) return;
 
+    if (type === "add" && actions.resource === "service-groups") {
+      editor.addService(actions.arrayPath[0] as number | undefined);
+      return;
+    }
+
     if (type === "hide" || type === "delete") {
       updateResourcePath(actions.resource, [...actions.arrayPath, actions.index, "visible"], false);
       return;
@@ -753,10 +759,29 @@ export default function AdminClient({
     }
 
     pushHistory(currentSnapshot());
-    updateResourcePath(actions.resource, actions.arrayPath, next.map((item, index) => ({ ...item, order: index + 1 })), { recordHistory: false });
+    const ordered = next.map((item, index) => ({ ...item, order: index + 1 }));
+    if (actions.arrayPath.length) {
+      updateResourcePath(actions.resource, actions.arrayPath, ordered, { recordHistory: false });
+    } else {
+      setData((current) => ({ ...current, [actions.resource]: ordered }));
+      markDirty(actions.resource);
+    }
   }
 
   const editor: VisualEditorAdapter = {
+    addService(groupIndex) {
+      const groups = data["service-groups"];
+      const service = { id: crypto.randomUUID(), title: "New service", description: "Describe the service", visible: true };
+      if (groupIndex === undefined) {
+        const group = { ...service, title: "New section", description: "Describe the section", order: groups.length + 1, services: [] };
+        pushHistory(currentSnapshot());
+        setData((current) => ({ ...current, "service-groups": [...groups, group] }));
+        markDirty("service-groups");
+      } else {
+        const services = groups[groupIndex].services as JsonRecord[];
+        updateResourcePath("service-groups", [groupIndex, "services"], [...services, { ...service, order: services.length + 1 }]);
+      }
+    },
     section: (id, label, children, actions) => (
       <section
         className={`group/editor-section relative transition-shadow ${selectedSectionId === id ? "shadow-[inset_0_0_0_1px_rgba(176,126,51,0.38)]" : ""}`}

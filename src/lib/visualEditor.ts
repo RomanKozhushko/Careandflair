@@ -37,6 +37,7 @@ export type EditableBlockActions = {
 };
 
 export type VisualEditorAdapter = {
+  addService: (groupIndex?: number) => void;
   section: (id: string, label: string, children: ReactNode, actions?: EditableSectionActions) => ReactNode;
   block: (label: string, children: ReactNode, actions?: EditableBlockActions) => ReactNode;
   text: (resource: EditableResourceKey, path: EditablePath, value: string) => ReactNode;
